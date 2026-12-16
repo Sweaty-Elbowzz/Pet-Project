@@ -16,11 +16,17 @@ def pet():
     img_store.config(image=pic)
     img_store.image = pic
 
-timer = 0
-while True:
-    timer += 1
-    if timer == 30:
-        tk.Label(window, text="Must Feed NOW").pack(side="top", padx=5)
+    timer = 0
+
+    def update_timer():
+        nonlocal timer
+        timer += 1
+        if timer == 5:
+            tk.Label(window, text="Must Feed NOW").pack(side="bottom", padx=5)
+        else:
+            window.after(1000, update_timer)
+
+    window.after(1000, update_timer)
 
 
 
